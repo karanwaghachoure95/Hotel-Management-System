@@ -21,15 +21,15 @@ public class SendPassword {
 
 	public String sendPassword( String pass ,Hotel user) {
 
-		final String to = "karanwaghachoure95@gmail.com";
+		final String to = user.getEmail();
 		final String from = "karanwaghachoure95@gmail.com";
-		final String password = "jldarwszchovamzf"; // Gmail App Password
+		final String password = "jldarwszchovamzf"; 
 
-		// Define pass and body properly
+		
 		String body = "Your password is: " + pass;
 		String subject = "Your Password Code";
 
-		// Update password in DB
+		
 
 		Properties props = new Properties();
 		props.put("mail.smtp.host", "smtp.gmail.com");

@@ -41,6 +41,23 @@ html {
      scroll-behavior: smooth;
 }
 
+/* Logo ko top-left aur bada karne ke liye */
+.logo {
+    text-align: left;     
+}
+
+.logo img {
+    max-height: 110px;    /* 🔥 Bada logo */
+    width: auto;          
+    display: inline-block;
+    margin-left: -70px;   /* 🔥 Left ke aur kareeb */
+    margin-top: -20px;    /* 🔥 Upar ke aur kareeb */
+    object-fit: contain;  
+}
+
+
+
+
 body {
      color: #666666;
      font-size: 14px;

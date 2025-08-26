@@ -4,11 +4,14 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import com.example.HotelManagement.entity.ContactUs;
 import com.example.HotelManagement.entity.Hotel;
 import com.example.HotelManagement.entity.Otp;
+import com.example.HotelManagement.entity.RoomBooking;
 
 @Repository
 public class HotelDao {
@@ -25,7 +28,7 @@ public class HotelDao {
 				String email = (String) row[0];
 				String username = (String) row[1];
 
-				if (email.equals(user.getEmail()) || username.equals(user.getUsername())) {
+				if (email.equals(user.getEmail()) && username.equals(user.getUsername())) {
 					return false;
 				}
 			}
@@ -42,13 +45,14 @@ public class HotelDao {
 
 	public boolean loginPage(Hotel user) {
 		try (Session session = factory.openSession()) {
-			List<Object[]> inf = session.createQuery("select email, password from Hotel", Object[].class)
+			List<Object[]> inf = session.createQuery("select email, password , confirmPassword from Hotel", Object[].class)
 					.getResultList();
 
 			for (Object[] row : inf) {
 				String email = (String) row[0];
 				String password = (String) row[1];
-				if (email.equals(user.getEmail()) && password.equals(user.getPassword())) {
+				String confirmPassword = (String) row[2];
+				if (email.equals(user.getEmail()) && (password.equals(user.getPassword()) || confirmPassword.equals(user.getPassword()))) {
 					return true;
 				}
 			}
@@ -97,6 +101,37 @@ public class HotelDao {
 	        return false;
 	    }
 	}
+
+	public boolean contactUs(ContactUs user) {
+		Session session =factory.openSession();
+		Transaction tx = session.beginTransaction();
+		session.save(user);
+		tx.commit();
+		return true;
+	}
+
+	public boolean bookRoom(RoomBooking user) {
+	    Session session = factory.openSession();
+	    Transaction tx = session.beginTransaction();
+
+	    String hql = "SELECT COUNT(r) FROM RoomBooking r " +
+	                 "WHERE (r.arrivalDate <= :departure AND r.departureDate >= :arrival)";
+	    Long count = session.createQuery(hql, Long.class)
+	            .setParameter("arrival", user.getArrivalDate())
+	            .setParameter("departure", user.getDepartureDate())
+	            .uniqueResult();
+
+	    if (count > 0) {
+	        session.close();
+	        return false;
+	    }
+
+	    session.save(user);
+	    tx.commit();
+	    session.close();
+	    return true;
+	}
+
 
 
 

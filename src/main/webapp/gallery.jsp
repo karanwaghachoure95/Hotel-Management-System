@@ -8,7 +8,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="viewport" content="initial-scale=1, maximum-scale=1">
       <!-- site metas -->
-      <title>keto</title>
+      <title>King</title>
       <meta name="keywords" content="">
       <meta name="description" content="">
       <meta name="author" content="">
@@ -46,8 +46,9 @@
                      <div class="full">
                         <div class="center-desk">
                            <div class="logo">
-                              <a href="index.html"><img src="images/logo.png" alt="#" /></a>
-                           </div>
+									<a href="index.html"><img src="images/king.png"
+										alt="King Logo" /></a>
+								</div>
                         </div>
                      </div>
                   </div>
@@ -155,20 +156,23 @@
                   <div class=" col-md-4">
                      <h3>Contact US</h3>
                      <ul class="conta">
-                        <li><i class="fa fa-map-marker" aria-hidden="true"></i> Address</li>
-                        <li><i class="fa fa-mobile" aria-hidden="true"></i> +01 1234569540</li>
-                        <li> <i class="fa fa-envelope" aria-hidden="true"></i><a href="#"> demo@gmail.com</a></li>
+                        <li><i class="fa fa-map-marker" aria-hidden="true"></i>
+								Alegaon paga</li>
+							<li><i class="fa fa-mobile" aria-hidden="true"></i> +91
+								7821919280</li>
+							<li><i class="fa fa-envelope" aria-hidden="true"></i><a
+								href="#"> karanwaghachoure95@gmail.com</a></li>
                      </ul>
                   </div>
                   <div class="col-md-4">
                      <h3>Menu Link</h3>
                      <ul class="link_menu">
                         <li><a href="#">Home</a></li>
-                        <li><a href="about.html"> about</a></li>
-                        <li><a href="room.html">Our Room</a></li>
+                        <li><a href="about.jsp"> about</a></li>
+                        <li><a href="room.jsp">Our Room</a></li>
                         <li class="active"><a href="gallery.html">Gallery</a></li>
-                        <li><a href="blog.html">Blog</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.jsp">Blog</a></li>
+                        <li><a href="contact.jsp">Contact Us</a></li>
                      </ul>
                   </div>
                   <div class="col-md-4">

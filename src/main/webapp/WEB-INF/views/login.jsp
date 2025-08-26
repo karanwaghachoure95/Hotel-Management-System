@@ -200,9 +200,10 @@ input:focus {
 
 			<div class="footer">
 				<span>New here?</span> <a
-					href="${pageContext.request.contextPath}/view/register.jsp"
-					style="color: #c7d2fe; text-decoration: none;">Create an
-					account</a>
+					href="${pageContext.request.contextPath}/register"
+					style="color: #c7d2fe; text-decoration: none;"> Create an
+					account </a>
+
 			</div>
 		</div>
 	</div>

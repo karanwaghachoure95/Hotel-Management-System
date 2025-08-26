@@ -64,12 +64,8 @@
 
         <button class="btn" type="submit">Register</button>
       </form>
+     
       
-      <%
-      String msg = (String) request.getAttribute("message");
-        		out.println(msg);
-      %>
-
       <div class="footer">
         <span>Already have an account?</span>
         <a href="${pageContext.request.contextPath}/login" style="color:#86efac; text-decoration:none;">Login here</a>

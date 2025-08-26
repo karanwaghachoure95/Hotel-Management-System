@@ -5,8 +5,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.HotelManagement.dao.HotelDao;
+import com.example.HotelManagement.entity.ContactUs;
 import com.example.HotelManagement.entity.Hotel;
 import com.example.HotelManagement.entity.Otp;
+import com.example.HotelManagement.entity.RoomBooking;
 
 @Service
 public class HotelService {
@@ -33,6 +35,14 @@ public class HotelService {
     public void saveOtp(Otp otp) {
         dao.saveOtp(otp);
     }
+
+	public boolean contactUs(ContactUs user) {
+		return dao.contactUs(user);
+	}
+
+	public boolean bookRoom(RoomBooking user) {
+          return dao.bookRoom(user);		
+	}
 
     
 }

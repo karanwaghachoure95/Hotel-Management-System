@@ -8,7 +8,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="viewport" content="initial-scale=1, maximum-scale=1">
       <!-- site metas -->
-      <title>keto</title>
+      <title>King</title>
       <meta name="keywords" content="">
       <meta name="description" content="">
       <meta name="author" content="">
@@ -46,8 +46,9 @@
                      <div class="full">
                         <div class="center-desk">
                            <div class="logo">
-                              <a href="index.html"><img src="images/logo.png" alt="#" /></a>
-                           </div>
+									<a href="index.html"><img src="images/king.png"
+										alt="King Logo" /></a>
+								</div>
                         </div>
                      </div>
                   </div>
@@ -102,22 +103,42 @@
          <div class="container">
             <div class="row">
                <div class="col-md-6">
-                  <form action = contactus id="request" class="main_form">
+                  <form action="contactus" method="post" id="request" class="main_form">
                      <div class="row">
                         <div class="col-md-12 ">
-                           <input class="contactus" placeholder="Name" type="type" name="Name"> 
+                           <input class="contactus" placeholder="Name" type="type" name="name"> 
                         </div>
                         <div class="col-md-12">
-                           <input class="contactus" placeholder="Email" type="type" name="Email"> 
+                           <input class="contactus" placeholder="Email" type="type" name="email"> 
                         </div>
                         <div class="col-md-12">
-                           <input class="contactus" placeholder="Phone Number" type="type" name="Phone Number">                          
+                           <input class="contactus" placeholder="Phone Number" type="type" name="phoneNumber">                          
                         </div>
                         <div class="col-md-12">
-                           <textarea class="textarea" name = "msg" placeholder="Message" type="type" Message="Name">Message</textarea>
+                           <textarea class="textarea" name = "message" placeholder="Message" type="type" Message="Name">Message</textarea>
                         </div>
                         <div class="col-md-12">
-                           <button class="send_btn">Send</button>
+                                         
+                  <h4 style="color:green">
+                  <% 
+                  String msg = (String) request.getAttribute("msg");
+                  if(msg!=null){
+                	  out.println(msg);
+                  }
+                  %>
+                    
+                  </h4>
+                  
+                  <h4 style="color:red">
+                  <% 
+                  String msg1 = (String) request.getAttribute("msg1");
+                  if(msg1!=null){
+                	  out.println(msg1);
+                  }
+                  %>
+                    
+                  </h4>
+                           <button class="send_btn" type="submit">Send</button>
                         </div>
                      </div>
                   </form>
@@ -141,20 +162,23 @@
                   <div class=" col-md-4">
                      <h3>Contact US</h3>
                      <ul class="conta">
-                        <li><i class="fa fa-map-marker" aria-hidden="true"></i> Address</li>
-                        <li><i class="fa fa-mobile" aria-hidden="true"></i> +01 1234569540</li>
-                        <li> <i class="fa fa-envelope" aria-hidden="true"></i><a href="#"> demo@gmail.com</a></li>
+                        <li><i class="fa fa-map-marker" aria-hidden="true"></i>
+								Alegaon paga</li>
+							<li><i class="fa fa-mobile" aria-hidden="true"></i> +91
+								7821919280</li>
+							<li><i class="fa fa-envelope" aria-hidden="true"></i><a
+								href="#"> karanwaghachoure95@gmail.com</a></li>
                      </ul>
                   </div>
                   <div class="col-md-4">
                      <h3>Menu Link</h3>
                      <ul class="link_menu">
                         <li><a href="#">Home</a></li>
-                        <li><a href="about.html"> about</a></li>
-                        <li><a href="room.html">Our Room</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="blog.html">Blog</a></li>
-                        <li class="active"><a href="contact.html">Contact Us</a></li>
+                        <li><a href="about.jsp"> about</a></li>
+                        <li><a href="room.jsp">Our Room</a></li>
+                        <li><a href="gallery.jsp">Gallery</a></li>
+                        <li><a href="blog.jsp">Blog</a></li>
+                        <li class="active"><a href="contact.jsp">Contact Us</a></li>
                      </ul>
                   </div>
                   <div class="col-md-4">
